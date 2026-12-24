@@ -13,7 +13,7 @@ export const company = {
   region: 'świętokrzyskie',
   countryCode: 'PL',
   geo: { latitude: 50.880396, longitude: 20.626557 },
-  email: 'arturwegrzyn96@gmail.com',
+  email: 'kontakt@justdev.pl',
   phoneDisplay: '+48 601 698 230',
   phoneHref: '+48601698230',
   foundingYear: 2020,
@@ -23,4 +23,4 @@ export const company = {
 } as const;
 
 // Shown in the footer as "content updated". Bump when you change the site's content.
-export const contentUpdated = '2026-11-04';
+export const contentUpdated = '2026-12-24';

@@ -128,6 +128,33 @@ const mailto = `mailto:${company.email}`;
   </div>
 </section>
 
+<section class="section" id="products" aria-labelledby="products-title">
+  <div class="wrap">
+    <SectionHead id="products" index={d.products.index} kicker={d.products.kicker} title={d.products.title} intro={d.products.intro} />
+    <article class="sector product">
+      <div class="product-main">
+        <p class="card-tag mono">{d.products.tag}</p>
+        <h3>{d.products.name}</h3>
+        <p>{d.products.body}</p>
+      </div>
+      <div class="product-features">
+        <p class="product-label mono">{d.products.featuresLabel}</p>
+        <ul class="points">
+          {d.products.features.map((f) => <li>{f}</li>)}
+        </ul>
+      </div>
+      <aside class="nda product-beta" aria-labelledby="products-beta-title">
+        <div>
+          <p class="card-tag mono">{d.products.beta.tag}</p>
+          <h3 id="products-beta-title">{d.products.beta.title}</h3>
+          <p>{d.products.beta.body}</p>
+        </div>
+      </aside>
+    </article>
+    <p class="direct">{d.products.model}</p>
+  </div>
+</section>
+
 <section class="section" id="about" aria-labelledby="about-title">
   <div class="wrap about">
     <div>
@@ -561,6 +588,36 @@ const mailto = `mailto:${company.email}`;
     max-width: 44rem;
   }
 
+  /* Own product */
+  .product {
+    gap: 1.5rem 3rem;
+  }
+
+  .product-main {
+    display: grid;
+    gap: 0.9rem;
+    align-content: start;
+  }
+
+  .product-label {
+    color: var(--text-faint);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .product-features .points {
+    margin-top: 0;
+  }
+
+  .product-beta {
+    margin-top: 0;
+    background: var(--bg);
+  }
+
+  .product-beta .card-tag {
+    margin-bottom: 0.5rem;
+  }
+
   /* About */
   .about {
     display: grid;
@@ -713,6 +770,14 @@ const mailto = `mailto:${company.email}`;
 
     .sectors {
       grid-template-columns: repeat(2, 1fr);
+    }
+
+    .product {
+      grid-template-columns: 3fr 2fr;
+    }
+
+    .product-beta {
+      grid-column: 1 / -1;
     }
 
     .layer {

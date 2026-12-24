@@ -28,4 +28,4 @@ Artur Węgrzyn, który prowadzi firmę, współtworzy Kielce Java User Group (KJ
 
 Chcemy rozwijać bezpośrednią współpracę z klientami zagranicznymi — w szczególności z firmami technologicznymi i startupami, które po pozyskaniu finansowania muszą szybko i bezpiecznie skalować produkt. Dlatego cała nasza oferta jest od teraz dostępna także po angielsku, niemiecku i francusku.
 
-Jeśli budujesz system, który ma wytrzymać duży ruch, [napisz do nas](mailto:arturwegrzyn96@gmail.com) albo zadzwoń: [+48 601 698 230](tel:+48601698230).
+Jeśli budujesz system, który ma wytrzymać duży ruch, [napisz do nas](mailto:kontakt@justdev.pl) albo zadzwoń: [+48 601 698 230](tel:+48601698230).

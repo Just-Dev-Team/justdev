@@ -44,7 +44,7 @@ If this policy changes, the updated version will be published at this URL with a
 
 ## Contact
 
-For questions about this privacy policy, contact: **arturwegrzyn96@gmail.com**
+For questions about this privacy policy, contact: **kontakt@justdev.pl**
 
 ---
 

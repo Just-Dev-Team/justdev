@@ -1,10 +1,11 @@
 import type { Dict } from './pl';
+import { company } from '../site';
 
 export const en: Dict = {
   meta: {
     homeTitle: 'JustDev — backend engineering and cloud infrastructure',
     homeDescription:
-      'JustDev, Kielce, Poland: we design, build and run highly scalable backends in Java, Kotlin and Python, plus the cloud infrastructure behind them.',
+      'JustDev, Kielce, Poland: we design, build and run highly scalable backends in Java, Kotlin and Python, plus the cloud infrastructure behind them. We also develop JustDev Activities, our own web app for endurance athletes.',
     blogTitle: 'Blog — JustDev',
     blogDescription: 'The JustDev blog: company news and articles on backend engineering in Java, Kotlin and Python, cloud infrastructure and security.',
     ogLocale: 'en_US',
@@ -22,6 +23,7 @@ export const en: Dict = {
     { id: 'technology', label: 'Technology' },
     { id: 'process', label: 'How we work' },
     { id: 'experience', label: 'Experience' },
+    { id: 'products', label: 'Products' },
     { id: 'about', label: 'About' },
     { id: 'contact', label: 'Contact' },
   ],
@@ -151,12 +153,34 @@ export const en: Dict = {
     direct:
       'We are open to working with clients directly — including technology companies and startups that need to scale their product quickly and safely.',
   },
-  about: {
+  products: {
     index: '05',
+    kicker: 'Our products',
+    title: 'Our own app for endurance athletes',
+    intro: 'Alongside the services we provide to clients, we develop a product of our own.',
+    tag: 'web application · sport & fitness',
+    name: 'JustDev Activities',
+    body: 'JustDev Activities is a web application for endurance athletes (swimming, cycling, running). It brings an athlete’s training history from their connected sources together in one place. The data is stored on the company’s server in Poland.',
+    featuresLabel: 'Features',
+    features: [
+      'a list of activities from the connected sources',
+      'activity details with heart rate and pace charts',
+      'weekly and monthly statistics, broken down by discipline',
+      'detection of duplicate recordings of the same workout',
+    ],
+    beta: {
+      tag: 'closed beta · invite only',
+      title: 'Training plan builder',
+      body: 'A feature of JustDev Activities, currently in a closed, invite-only beta. It builds training plans from swim, bike, run and strength sessions and adapts the plan to the workouts actually completed. Plans are put together by rules based on coaching literature, not by AI.',
+    },
+    model: 'At its current stage the application is free to use, carries no advertising and does not sell user data.',
+  },
+  about: {
+    index: '06',
     kicker: 'About',
     title: 'A small company building large systems',
     paragraphs: [
-      'JustDev Artur Węgrzyn is a software company based in Kielce, Poland, operating since 2020. It is run by Artur Węgrzyn, a backend and cloud infrastructure engineer.',
+      'JustDev Artur Węgrzyn is a software company based in Kielce, Poland, operating since 2020. It is run by Artur Węgrzyn, a backend and cloud infrastructure engineer. Alongside client work, the company develops its own web application for endurance athletes, JustDev Activities.',
       'We work remotely with clients in Poland and abroad, in English and Polish. You talk directly to the person who designs and writes the code, which shortens the path from problem to solution.',
       'Artur is a co-organiser of the Kielce Java User Group (KJUG), a community that helps developers in the Świętokrzyskie region grow their skills.',
     ],
@@ -169,14 +193,14 @@ export const en: Dict = {
     ],
   },
   news: {
-    index: '06',
+    index: '07',
     kicker: 'News',
     title: 'From the blog',
     all: 'All posts',
     read: 'Read post',
   },
   faq: {
-    index: '07',
+    index: '08',
     kicker: 'FAQ',
     title: 'Frequently asked questions',
     items: [
@@ -202,12 +226,12 @@ export const en: Dict = {
       },
       {
         q: 'How do we start working together?',
-        a: 'Email arturwegrzyn96@gmail.com or call +48 601 698 230. Tell us briefly about the system, the scale and the timeline, and we will get back to you to set up a call.',
+        a: `Email ${company.email} or call +48 601 698 230. Tell us briefly about the system, the scale and the timeline, and we will get back to you to set up a call.`,
       },
     ],
   },
   contact: {
-    index: '08',
+    index: '09',
     kicker: 'Contact',
     title: 'Let’s talk about your project',
     intro:

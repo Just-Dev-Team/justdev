@@ -12,6 +12,7 @@ export const ids = {
   org: `${SITE}/#organization`,
   person: `${SITE}/#artur-wegrzyn`,
   website: `${SITE}/#website`,
+  product: `${SITE}/#justdev-activities`,
 };
 
 const inLanguage = (locale: Locale) => t(locale).dateLocale;
@@ -85,6 +86,23 @@ function organization(locale: Locale) {
   };
 }
 
+// The company's own product. Deliberately no `url`: the site describes it without linking to it.
+function product(locale: Locale) {
+  const p = t(locale).products;
+  return {
+    '@type': 'WebApplication',
+    '@id': ids.product,
+    name: p.name,
+    description: p.body,
+    applicationCategory: 'SportsApplication',
+    operatingSystem: 'Web',
+    isAccessibleForFree: true,
+    featureList: p.features,
+    creator: { '@id': ids.org },
+    publisher: { '@id': ids.org },
+  };
+}
+
 function person() {
   return {
     '@type': 'Person',
@@ -121,7 +139,7 @@ const graph = (...nodes: object[]) => ({ '@context': 'https://schema.org', '@gra
 export function homeSchema(locale: Locale) {
   const d = t(locale);
   const url = abs(localeRoot(locale));
-  return graph(website(), organization(locale), person(), {
+  return graph(website(), organization(locale), person(), product(locale), {
     '@type': ['WebPage', 'FAQPage'],
     '@id': `${url}#webpage`,
     url,
@@ -130,6 +148,7 @@ export function homeSchema(locale: Locale) {
     inLanguage: inLanguage(locale),
     isPartOf: { '@id': ids.website },
     about: { '@id': ids.org },
+    mentions: { '@id': ids.product },
     mainEntity: d.faq.items.map((f) => ({
       '@type': 'Question',
       name: f.q,

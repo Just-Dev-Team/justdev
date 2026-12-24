@@ -1,8 +1,10 @@
+import { company } from '../site';
+
 export const pl = {
   meta: {
     homeTitle: 'JustDev — backend i chmura dla systemów wysoko skalowalnych',
     homeDescription:
-      'JustDev z Kielc projektuje, buduje i utrzymuje wysoko skalowalne backendy (Java, Kotlin, Python) oraz infrastrukturę chmurową. E-commerce i sektor publiczny.',
+      'JustDev z Kielc projektuje, buduje i utrzymuje wysoko skalowalne backendy (Java, Kotlin, Python) oraz infrastrukturę chmurową. Rozwija też Aktywności JustDev — własną aplikację dla sportowców wytrzymałościowych.',
     blogTitle: 'Blog — JustDev',
     blogDescription: 'Blog firmy JustDev z Kielc: aktualności oraz wpisy o backendzie w Javie, Kotlinie i Pythonie, infrastrukturze chmurowej i bezpieczeństwie.',
     ogLocale: 'pl_PL',
@@ -20,6 +22,7 @@ export const pl = {
     { id: 'technology', label: 'Technologie' },
     { id: 'process', label: 'Jak pracujemy' },
     { id: 'experience', label: 'Doświadczenie' },
+    { id: 'products', label: 'Produkty' },
     { id: 'about', label: 'O firmie' },
     { id: 'contact', label: 'Kontakt' },
   ],
@@ -150,12 +153,34 @@ export const pl = {
     direct:
       'Jesteśmy otwarci na bezpośrednią współpracę — także z firmami technologicznymi i startupami, które muszą szybko i bezpiecznie skalować swój produkt.',
   },
-  about: {
+  products: {
     index: '05',
+    kicker: 'Własne produkty',
+    title: 'Własna aplikacja dla sportowców wytrzymałościowych',
+    intro: 'Obok usług dla klientów rozwijamy własny produkt.',
+    tag: 'aplikacja internetowa · sport i fitness',
+    name: 'Aktywności JustDev',
+    body: 'Aktywności JustDev to aplikacja internetowa dla sportowców wytrzymałościowych (pływanie, rower, bieg). Zbiera historię treningów z podłączonych źródeł w jednym miejscu. Dane są przechowywane na serwerze firmy w Polsce.',
+    featuresLabel: 'Funkcje',
+    features: [
+      'lista aktywności z podłączonych źródeł',
+      'szczegóły aktywności z wykresami tętna i tempa',
+      'statystyki tygodniowe i miesięczne z podziałem na dyscypliny',
+      'wykrywanie powtórzonych zapisów tego samego treningu',
+    ],
+    beta: {
+      tag: 'zamknięta beta · na zaproszenie',
+      title: 'Tworzenie planów treningowych',
+      body: 'Funkcja Aktywności JustDev, na razie w zamkniętej becie, dostępna na zaproszenie. Układa plan z jednostek pływackich, rowerowych, biegowych i siłowych i dopasowuje go do wykonanych treningów. Plany układają reguły oparte na literaturze trenerskiej, nie AI.',
+    },
+    model: 'Na obecnym etapie aplikacja jest bezpłatna, bez reklam i bez sprzedaży danych użytkowników.',
+  },
+  about: {
+    index: '06',
     kicker: 'O firmie',
     title: 'Mała firma, duże systemy',
     paragraphs: [
-      'JustDev Artur Węgrzyn to firma programistyczna z Kielc, działająca od 2020 roku. Firmę prowadzi Artur Węgrzyn — programista backendu i infrastruktury chmurowej.',
+      'JustDev Artur Węgrzyn to firma programistyczna z Kielc, działająca od 2020 roku. Firmę prowadzi Artur Węgrzyn — programista backendu i infrastruktury chmurowej. Obok pracy dla klientów firma rozwija własną aplikację internetową dla sportowców wytrzymałościowych: Aktywności JustDev.',
       'Pracujemy zdalnie z klientami z Polski i z zagranicy, po polsku i po angielsku. Bezpośredni kontakt z osobą, która projektuje i pisze kod, skraca drogę od problemu do rozwiązania.',
       'Artur współtworzy Kielce Java User Group (KJUG) — społeczność, która rozwija kompetencje programistów w regionie świętokrzyskim.',
     ],
@@ -168,14 +193,14 @@ export const pl = {
     ],
   },
   news: {
-    index: '06',
+    index: '07',
     kicker: 'Aktualności',
     title: 'Z bloga',
     all: 'Wszystkie wpisy',
     read: 'Czytaj wpis',
   },
   faq: {
-    index: '07',
+    index: '08',
     kicker: 'FAQ',
     title: 'Najczęstsze pytania',
     items: [
@@ -201,12 +226,12 @@ export const pl = {
       },
       {
         q: 'Jak zacząć współpracę?',
-        a: 'Napisz na arturwegrzyn96@gmail.com lub zadzwoń pod +48 601 698 230. Opisz krótko system, skalę i termin — odezwiemy się, żeby umówić rozmowę.',
+        a: `Napisz na ${company.email} lub zadzwoń pod +48 601 698 230. Opisz krótko system, skalę i termin — odezwiemy się, żeby umówić rozmowę.`,
       },
     ],
   },
   contact: {
-    index: '08',
+    index: '09',
     kicker: 'Kontakt',
     title: 'Porozmawiajmy o Twoim projekcie',
     intro:

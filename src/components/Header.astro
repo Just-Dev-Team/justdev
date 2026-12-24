@@ -118,6 +118,10 @@ const langs = locales.map((l) => ({
     transition: color 0.15s ease;
   }
 
+  .nav-desktop a {
+    white-space: nowrap;
+  }
+
   .nav-desktop a:hover,
   .nav-mobile a:hover {
     color: var(--text);
@@ -226,7 +230,8 @@ const langs = locales.map((l) => ({
     border-bottom: 0;
   }
 
-  @media (min-width: 62rem) {
+  /* Eight links + logo + language switch need this much room in every language. */
+  @media (min-width: 72rem) {
     .nav-desktop {
       display: block;
     }
