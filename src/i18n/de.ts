@@ -1,10 +1,11 @@
 import type { Dict } from './pl';
+import { company } from '../site';
 
 export const de: Dict = {
   meta: {
     homeTitle: 'JustDev — Backend-Entwicklung und Cloud-Infrastruktur',
     homeDescription:
-      'JustDev aus Kielce, Polen: Wir entwerfen, bauen und betreiben hochskalierbare Backends in Java, Kotlin und Python sowie die Cloud-Infrastruktur dahinter. E-Commerce und öffentlicher Sektor.',
+      'JustDev aus Kielce, Polen: Wir entwerfen, bauen und betreiben hochskalierbare Backends in Java, Kotlin und Python sowie die Cloud-Infrastruktur dahinter. Außerdem entwickeln wir JustDev Activities, unsere eigene Web-App für Ausdauersportler.',
     blogTitle: 'Blog — JustDev',
     blogDescription:
       'Der JustDev-Blog: Neuigkeiten aus dem Unternehmen und Beiträge zu Backend-Entwicklung in Java, Kotlin und Python, Cloud-Infrastruktur und Sicherheit.',
@@ -23,6 +24,7 @@ export const de: Dict = {
     { id: 'technology', label: 'Technologien' },
     { id: 'process', label: 'Arbeitsweise' },
     { id: 'experience', label: 'Erfahrung' },
+    { id: 'products', label: 'Produkte' },
     { id: 'about', label: 'Über uns' },
     { id: 'contact', label: 'Kontakt' },
   ],
@@ -152,12 +154,34 @@ export const de: Dict = {
     direct:
       'Wir sind offen für eine direkte Zusammenarbeit — auch mit Technologieunternehmen und Start-ups, die ihr Produkt schnell und sicher skalieren müssen.',
   },
-  about: {
+  products: {
     index: '05',
+    kicker: 'Eigene Produkte',
+    title: 'Unsere eigene App für Ausdauersportler',
+    intro: 'Neben den Leistungen für unsere Kunden entwickeln wir ein eigenes Produkt.',
+    tag: 'Webanwendung · Sport & Fitness',
+    name: 'JustDev Activities',
+    body: 'JustDev Activities ist eine Webanwendung für Ausdauersportler (Schwimmen, Radfahren, Laufen). Sie führt die Trainingshistorie aus den verbundenen Quellen an einem Ort zusammen. Die Daten werden auf dem Server des Unternehmens in Polen gespeichert.',
+    featuresLabel: 'Funktionen',
+    features: [
+      'Liste der Aktivitäten aus den verbundenen Quellen',
+      'Aktivitätsdetails mit Herzfrequenz- und Tempodiagrammen',
+      'Wochen- und Monatsstatistiken, aufgeschlüsselt nach Disziplinen',
+      'Erkennung doppelter Aufzeichnungen desselben Trainings',
+    ],
+    beta: {
+      tag: 'geschlossene Beta · nur auf Einladung',
+      title: 'Erstellung von Trainingsplänen',
+      body: 'Eine Funktion von JustDev Activities, derzeit in einer geschlossenen Beta und nur auf Einladung verfügbar. Sie erstellt Trainingspläne aus Schwimm-, Rad-, Lauf- und Krafteinheiten und passt den Plan an die tatsächlich absolvierten Trainings an. Die Pläne entstehen nach Regeln, die auf Trainingsliteratur beruhen, nicht durch KI.',
+    },
+    model: 'In der aktuellen Phase ist die Anwendung kostenlos und werbefrei; Nutzerdaten werden nicht verkauft.',
+  },
+  about: {
+    index: '06',
     kicker: 'Über uns',
     title: 'Kleines Unternehmen, große Systeme',
     paragraphs: [
-      'JustDev Artur Węgrzyn ist ein Softwareunternehmen aus Kielce, Polen, das seit 2020 besteht. Geführt wird es von Artur Węgrzyn, Entwickler für Backend und Cloud-Infrastruktur.',
+      'JustDev Artur Węgrzyn ist ein Softwareunternehmen aus Kielce, Polen, das seit 2020 besteht. Geführt wird es von Artur Węgrzyn, Entwickler für Backend und Cloud-Infrastruktur. Neben der Arbeit für Kunden entwickelt das Unternehmen eine eigene Webanwendung für Ausdauersportler: JustDev Activities.',
       'Wir arbeiten remote mit Kunden aus Polen und dem Ausland, auf Englisch und Polnisch. Sie sprechen direkt mit der Person, die das System entwirft und den Code schreibt — das verkürzt den Weg vom Problem zur Lösung.',
       'Artur ist Mitorganisator der Kielce Java User Group (KJUG), einer Community, die Entwickler in der Region Świętokrzyskie weiterbildet.',
     ],
@@ -170,14 +194,14 @@ export const de: Dict = {
     ],
   },
   news: {
-    index: '06',
+    index: '07',
     kicker: 'Aktuelles',
     title: 'Aus dem Blog',
     all: 'Alle Beiträge',
     read: 'Beitrag lesen',
   },
   faq: {
-    index: '07',
+    index: '08',
     kicker: 'FAQ',
     title: 'Häufige Fragen',
     items: [
@@ -203,12 +227,12 @@ export const de: Dict = {
       },
       {
         q: 'Wie starten wir die Zusammenarbeit?',
-        a: 'Schreiben Sie an arturwegrzyn96@gmail.com oder rufen Sie +48 601 698 230 an. Beschreiben Sie kurz das System, die Größenordnung und den Zeitrahmen — wir melden uns, um ein Gespräch zu vereinbaren.',
+        a: `Schreiben Sie an ${company.email} oder rufen Sie +48 601 698 230 an. Beschreiben Sie kurz das System, die Größenordnung und den Zeitrahmen — wir melden uns, um ein Gespräch zu vereinbaren.`,
       },
     ],
   },
   contact: {
-    index: '08',
+    index: '09',
     kicker: 'Kontakt',
     title: 'Sprechen wir über Ihr Projekt',
     intro:

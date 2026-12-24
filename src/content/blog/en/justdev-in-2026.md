@@ -28,4 +28,4 @@ Artur Węgrzyn, who runs the company, is a co-organiser of the Kielce Java User 
 
 We want to work directly with more international clients — especially technology companies and startups that have raised funding and now need to scale their product quickly and safely. That is why our full offer is now available in English, German and French as well.
 
-If you are building a system that has to handle serious traffic, [send us an email](mailto:arturwegrzyn96@gmail.com) or call [+48 601 698 230](tel:+48601698230).
+If you are building a system that has to handle serious traffic, [send us an email](mailto:kontakt@justdev.pl) or call [+48 601 698 230](tel:+48601698230).
