@@ -4,7 +4,7 @@ export const pl = {
   meta: {
     homeTitle: 'JustDev — backend i chmura dla systemów wysoko skalowalnych',
     homeDescription:
-      'JustDev z Kielc projektuje, buduje i utrzymuje wysoko skalowalne backendy (Java, Kotlin, Python) oraz infrastrukturę chmurową. Rozwija też Aktywności JustDev — własną aplikację dla sportowców wytrzymałościowych.',
+      'JustDev z Kielc projektuje, buduje i utrzymuje wysoko skalowalne backendy (Java, Kotlin, Python) oraz infrastrukturę chmurową. Rozwija też Trenera JustDev — własną aplikację dla sportowców wytrzymałościowych.',
     blogTitle: 'Blog — JustDev',
     blogDescription: 'Blog firmy JustDev z Kielc: aktualności oraz wpisy o backendzie w Javie, Kotlinie i Pythonie, infrastrukturze chmurowej i bezpieczeństwie.',
     ogLocale: 'pl_PL',
@@ -159,8 +159,8 @@ export const pl = {
     title: 'Własna aplikacja dla sportowców wytrzymałościowych',
     intro: 'Obok usług dla klientów rozwijamy własny produkt.',
     tag: 'aplikacja internetowa · sport i fitness',
-    name: 'Aktywności JustDev',
-    body: 'Aktywności JustDev to aplikacja internetowa dla sportowców wytrzymałościowych (pływanie, rower, bieg). Zbiera historię treningów z podłączonych źródeł w jednym miejscu. Dane są przechowywane na serwerze firmy w Polsce.',
+    name: 'Trener JustDev',
+    body: 'Trener JustDev to aplikacja internetowa dla sportowców wytrzymałościowych (pływanie, rower, bieg). Zbiera historię treningów z podłączonych źródeł w jednym miejscu. Dane są przechowywane na serwerze firmy w Polsce.',
     featuresLabel: 'Funkcje',
     features: [
       'lista aktywności z podłączonych źródeł',
@@ -171,7 +171,7 @@ export const pl = {
     beta: {
       tag: 'zamknięta beta · na zaproszenie',
       title: 'Tworzenie planów treningowych',
-      body: 'Funkcja Aktywności JustDev, na razie w zamkniętej becie, dostępna na zaproszenie. Układa plan z jednostek pływackich, rowerowych, biegowych i siłowych i dopasowuje go do wykonanych treningów. Plany układają reguły oparte na literaturze trenerskiej, nie AI.',
+      body: 'Funkcja Trenera JustDev, na razie w zamkniętej becie, dostępna na zaproszenie. Układa plan z jednostek pływackich, rowerowych, biegowych i siłowych i dopasowuje go do wykonanych treningów. Plany układają reguły oparte na literaturze trenerskiej, nie AI.',
     },
     model: 'Na obecnym etapie aplikacja jest bezpłatna, bez reklam i bez sprzedaży danych użytkowników.',
   },
@@ -180,7 +180,7 @@ export const pl = {
     kicker: 'O firmie',
     title: 'Mała firma, duże systemy',
     paragraphs: [
-      'JustDev Artur Węgrzyn to firma programistyczna z Kielc, działająca od 2020 roku. Firmę prowadzi Artur Węgrzyn — programista backendu i infrastruktury chmurowej. Obok pracy dla klientów firma rozwija własną aplikację internetową dla sportowców wytrzymałościowych: Aktywności JustDev.',
+      'JustDev Artur Węgrzyn to firma programistyczna z Kielc, działająca od 2020 roku. Firmę prowadzi Artur Węgrzyn — programista backendu i infrastruktury chmurowej. Obok pracy dla klientów firma rozwija własną aplikację internetową dla sportowców wytrzymałościowych: Trener JustDev.',
       'Pracujemy zdalnie z klientami z Polski i z zagranicy, po polsku i po angielsku. Bezpośredni kontakt z osobą, która projektuje i pisze kod, skraca drogę od problemu do rozwiązania.',
       'Artur współtworzy Kielce Java User Group (KJUG) — społeczność, która rozwija kompetencje programistów w regionie świętokrzyskim.',
     ],
