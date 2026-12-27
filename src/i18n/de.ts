@@ -5,7 +5,7 @@ export const de: Dict = {
   meta: {
     homeTitle: 'JustDev — Backend-Entwicklung und Cloud-Infrastruktur',
     homeDescription:
-      'JustDev aus Kielce, Polen: Wir entwerfen, bauen und betreiben hochskalierbare Backends in Java, Kotlin und Python sowie die Cloud-Infrastruktur dahinter. Außerdem entwickeln wir JustDev Activities, unsere eigene Web-App für Ausdauersportler.',
+      'JustDev aus Kielce, Polen: Wir entwerfen, bauen und betreiben hochskalierbare Backends in Java, Kotlin und Python sowie die Cloud-Infrastruktur dahinter. Außerdem entwickeln wir Trener JustDev, unsere eigene Web-App für Ausdauersportler.',
     blogTitle: 'Blog — JustDev',
     blogDescription:
       'Der JustDev-Blog: Neuigkeiten aus dem Unternehmen und Beiträge zu Backend-Entwicklung in Java, Kotlin und Python, Cloud-Infrastruktur und Sicherheit.',
@@ -160,8 +160,8 @@ export const de: Dict = {
     title: 'Unsere eigene App für Ausdauersportler',
     intro: 'Neben den Leistungen für unsere Kunden entwickeln wir ein eigenes Produkt.',
     tag: 'Webanwendung · Sport & Fitness',
-    name: 'JustDev Activities',
-    body: 'JustDev Activities ist eine Webanwendung für Ausdauersportler (Schwimmen, Radfahren, Laufen). Sie führt die Trainingshistorie aus den verbundenen Quellen an einem Ort zusammen. Die Daten werden auf dem Server des Unternehmens in Polen gespeichert.',
+    name: 'Trener JustDev',
+    body: 'Trener JustDev ist eine Webanwendung für Ausdauersportler (Schwimmen, Radfahren, Laufen). Sie führt die Trainingshistorie aus den verbundenen Quellen an einem Ort zusammen. Die Daten werden auf dem Server des Unternehmens in Polen gespeichert.',
     featuresLabel: 'Funktionen',
     features: [
       'Liste der Aktivitäten aus den verbundenen Quellen',
@@ -172,7 +172,7 @@ export const de: Dict = {
     beta: {
       tag: 'geschlossene Beta · nur auf Einladung',
       title: 'Erstellung von Trainingsplänen',
-      body: 'Eine Funktion von JustDev Activities, derzeit in einer geschlossenen Beta und nur auf Einladung verfügbar. Sie erstellt Trainingspläne aus Schwimm-, Rad-, Lauf- und Krafteinheiten und passt den Plan an die tatsächlich absolvierten Trainings an. Die Pläne entstehen nach Regeln, die auf Trainingsliteratur beruhen, nicht durch KI.',
+      body: 'Eine Funktion von Trener JustDev, derzeit in einer geschlossenen Beta und nur auf Einladung verfügbar. Sie erstellt Trainingspläne aus Schwimm-, Rad-, Lauf- und Krafteinheiten und passt den Plan an die tatsächlich absolvierten Trainings an. Die Pläne entstehen nach Regeln, die auf Trainingsliteratur beruhen, nicht durch KI.',
     },
     model: 'In der aktuellen Phase ist die Anwendung kostenlos und werbefrei; Nutzerdaten werden nicht verkauft.',
   },
@@ -181,7 +181,7 @@ export const de: Dict = {
     kicker: 'Über uns',
     title: 'Kleines Unternehmen, große Systeme',
     paragraphs: [
-      'JustDev Artur Węgrzyn ist ein Softwareunternehmen aus Kielce, Polen, das seit 2020 besteht. Geführt wird es von Artur Węgrzyn, Entwickler für Backend und Cloud-Infrastruktur. Neben der Arbeit für Kunden entwickelt das Unternehmen eine eigene Webanwendung für Ausdauersportler: JustDev Activities.',
+      'JustDev Artur Węgrzyn ist ein Softwareunternehmen aus Kielce, Polen, das seit 2020 besteht. Geführt wird es von Artur Węgrzyn, Entwickler für Backend und Cloud-Infrastruktur. Neben der Arbeit für Kunden entwickelt das Unternehmen eine eigene Webanwendung für Ausdauersportler: Trener JustDev.',
       'Wir arbeiten remote mit Kunden aus Polen und dem Ausland, auf Englisch und Polnisch. Sie sprechen direkt mit der Person, die das System entwirft und den Code schreibt — das verkürzt den Weg vom Problem zur Lösung.',
       'Artur ist Mitorganisator der Kielce Java User Group (KJUG), einer Community, die Entwickler in der Region Świętokrzyskie weiterbildet.',
     ],

@@ -5,7 +5,7 @@ export const fr: Dict = {
   meta: {
     homeTitle: 'JustDev — ingénierie backend et infrastructure cloud',
     homeDescription:
-      'JustDev, Kielce (Pologne) : nous concevons, développons et exploitons des backends hautement scalables en Java, Kotlin et Python, ainsi que l’infrastructure cloud qui les fait tourner. Nous développons aussi JustDev Activities, notre propre application web pour les sportifs d’endurance.',
+      'JustDev, Kielce (Pologne) : nous concevons, développons et exploitons des backends hautement scalables en Java, Kotlin et Python, ainsi que l’infrastructure cloud qui les fait tourner. Nous développons aussi Trener JustDev, notre propre application web pour les sportifs d’endurance.',
     blogTitle: 'Blog — JustDev',
     blogDescription:
       'Le blog JustDev : actualités de l’entreprise et articles sur le développement backend en Java, Kotlin et Python, l’infrastructure cloud et la sécurité.',
@@ -160,8 +160,8 @@ export const fr: Dict = {
     title: 'Notre propre application pour les sportifs d’endurance',
     intro: 'En plus des services que nous fournissons à nos clients, nous développons notre propre produit.',
     tag: 'application web · sport et fitness',
-    name: 'JustDev Activities',
-    body: 'JustDev Activities est une application web destinée aux sportifs d’endurance (natation, vélo, course à pied). Elle rassemble en un seul endroit l’historique d’entraînement issu des sources connectées. Les données sont stockées sur le serveur de l’entreprise, en Pologne.',
+    name: 'Trener JustDev',
+    body: 'Trener JustDev est une application web destinée aux sportifs d’endurance (natation, vélo, course à pied). Elle rassemble en un seul endroit l’historique d’entraînement issu des sources connectées. Les données sont stockées sur le serveur de l’entreprise, en Pologne.',
     featuresLabel: 'Fonctionnalités',
     features: [
       'liste des activités issues des sources connectées',
@@ -172,7 +172,7 @@ export const fr: Dict = {
     beta: {
       tag: 'bêta fermée · sur invitation',
       title: 'Création de plans d’entraînement',
-      body: 'Une fonctionnalité de JustDev Activities, pour l’instant en bêta fermée, accessible sur invitation. Elle compose des plans à partir de séances de natation, de vélo, de course à pied et de renforcement musculaire, et ajuste le plan aux entraînements réalisés. Les plans sont établis par des règles fondées sur la littérature d’entraînement, et non par une IA.',
+      body: 'Une fonctionnalité de Trener JustDev, pour l’instant en bêta fermée, accessible sur invitation. Elle compose des plans à partir de séances de natation, de vélo, de course à pied et de renforcement musculaire, et ajuste le plan aux entraînements réalisés. Les plans sont établis par des règles fondées sur la littérature d’entraînement, et non par une IA.',
     },
     model: 'À ce stade, l’application est gratuite, sans publicité et sans vente des données des utilisateurs.',
   },
@@ -181,7 +181,7 @@ export const fr: Dict = {
     kicker: 'À propos',
     title: 'Une petite entreprise, de grands systèmes',
     paragraphs: [
-      'JustDev Artur Węgrzyn est une entreprise de développement logiciel basée à Kielce, en Pologne, active depuis 2020. Elle est dirigée par Artur Węgrzyn, ingénieur backend et infrastructure cloud. En parallèle de son activité pour ses clients, l’entreprise développe sa propre application web pour les sportifs d’endurance : JustDev Activities.',
+      'JustDev Artur Węgrzyn est une entreprise de développement logiciel basée à Kielce, en Pologne, active depuis 2020. Elle est dirigée par Artur Węgrzyn, ingénieur backend et infrastructure cloud. En parallèle de son activité pour ses clients, l’entreprise développe sa propre application web pour les sportifs d’endurance : Trener JustDev.',
       'Nous travaillons à distance avec des clients en Pologne et à l’étranger, en anglais et en polonais. Vous parlez directement avec la personne qui conçoit et écrit le code, ce qui raccourcit le chemin du problème à la solution.',
       'Artur co-organise le Kielce Java User Group (KJUG), une communauté qui développe les compétences des développeurs de la région de Świętokrzyskie.',
     ],
