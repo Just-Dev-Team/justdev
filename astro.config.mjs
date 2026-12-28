@@ -6,8 +6,7 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'always',
   build: {
-    // Keeps privacy-policy-garmin-connect-iq-apps.astro at its historical .html URL;
-    // index.astro files still produce directory-style URLs.
+    // index.astro files produce directory-style URLs, other pages keep a .html URL.
     format: 'preserve',
   },
   i18n: {

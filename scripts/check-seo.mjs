@@ -22,8 +22,6 @@ const PRODUCT_URLS = {
 const JSONLD_HOSTS = [HOST, 'trener.justdev.pl', 'kjug.justdev.pl'];
 
 const HOMES = { pl: '/', en: '/en/', de: '/de/', fr: '/fr/' };
-// Pages whose language does not follow from their path.
-const PAGE_LANG = { '/privacy-policy-garmin-connect-iq-apps.html': 'en' };
 
 const HOME_TYPES = ['WebSite', 'ProfessionalService', 'Person', 'WebApplication', 'WebPage', 'FAQPage'];
 const BLOG_TYPES = ['Blog', 'BreadcrumbList'];
@@ -197,7 +195,7 @@ const childText = (node, name) => kids(node, name)[0]?.text.trim() ?? '';
 
 // ---------------------------------------------------------------- pages
 
-const langOf = (url) => PAGE_LANG[url] ?? url.match(/^\/(en|de|fr)\//)?.[1] ?? 'pl';
+const langOf = (url) => url.match(/^\/(en|de|fr)\//)?.[1] ?? 'pl';
 const isWebUrl = (s) => typeof s === 'string' && /^https?:\/\//i.test(s);
 
 /** Path of a link on this site, null for links that are external or not valid. */

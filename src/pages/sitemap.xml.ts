@@ -26,9 +26,6 @@ export const GET: APIRoute = async ({ site }) => {
     pages.push({ loc: postPath(post), lastmod: isoDate(postModified(post)), alternates: await postAlternates(post) });
   }
 
-  // Standalone page without translations; keep the date in step with "Last updated" in its text.
-  pages.push({ loc: '/privacy-policy-garmin-connect-iq-apps.html', lastmod: '2026-09-29', alternates: {} });
-
   const body = pages
     .map((p) => {
       const langs = presentLocales(p.alternates);
