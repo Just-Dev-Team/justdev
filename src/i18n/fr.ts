@@ -165,9 +165,10 @@ export const fr: Dict = {
     link: 'Découvrir Trener JustDev (en anglais)',
     featuresLabel: 'Fonctionnalités',
     features: [
-      'liste des activités issues des sources connectées',
+      'liste des activités provenant d’Intervals.icu',
       'détail de chaque activité avec graphiques de fréquence cardiaque et d’allure',
       'statistiques hebdomadaires et mensuelles, ventilées par discipline',
+      'carte des parcours',
       'détection des enregistrements en double d’une même séance',
     ],
     beta: {

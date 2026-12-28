@@ -164,9 +164,10 @@ export const pl = {
     link: 'Zobacz Trenera JustDev',
     featuresLabel: 'Funkcje',
     features: [
-      'lista aktywności z podłączonych źródeł',
+      'lista aktywności z Intervals.icu',
       'szczegóły aktywności z wykresami tętna i tempa',
       'statystyki tygodniowe i miesięczne z podziałem na dyscypliny',
+      'mapa tras',
       'wykrywanie powtórzonych zapisów tego samego treningu',
     ],
     beta: {

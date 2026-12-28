@@ -165,9 +165,10 @@ export const de: Dict = {
     link: 'Trener JustDev ansehen (auf Englisch)',
     featuresLabel: 'Funktionen',
     features: [
-      'Liste der Aktivitäten aus den verbundenen Quellen',
+      'Liste der Aktivitäten aus Intervals.icu',
       'Aktivitätsdetails mit Herzfrequenz- und Tempodiagrammen',
       'Wochen- und Monatsstatistiken, aufgeschlüsselt nach Disziplinen',
+      'Streckenkarte',
       'Erkennung doppelter Aufzeichnungen desselben Trainings',
     ],
     beta: {
