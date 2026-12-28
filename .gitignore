@@ -97,3 +97,6 @@ npm-debug.log*
 
 ### Local documents (application forms etc. — never publish) ###
 *.docx
+
+### Robocze plany i notatki (lokalnie, bez publikacji) ###
+docs/tmp/
