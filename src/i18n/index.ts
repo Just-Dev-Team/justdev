@@ -30,6 +30,11 @@ export function localeRoot(locale: Locale): string {
   return locale === defaultLocale ? '/' : `/${locale}/`;
 }
 
+/** hreflang for links to the product landing page, which German and French visitors get in English. */
+export function productHreflang(locale: Locale): 'en' | undefined {
+  return locale === 'de' || locale === 'fr' ? 'en' : undefined;
+}
+
 /** The same page in every locale, e.g. localeAlternates('blog/') → { pl: '/blog/', en: '/en/blog/', … }. */
 export function localeAlternates(subpath = ''): Record<Locale, string> {
   return Object.fromEntries(locales.map((l) => [l, `${localeRoot(l)}${subpath}`])) as Record<Locale, string>;

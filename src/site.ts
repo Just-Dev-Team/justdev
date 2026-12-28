@@ -22,5 +22,13 @@ export const company = {
   kjug: 'https://kjug.justdev.pl/',
 } as const;
 
+// Landing page of Trener JustDev for each site language. It exists in Polish and English only.
+export const productUrls = {
+  pl: 'https://trener.justdev.pl/',
+  en: 'https://trener.justdev.pl/en',
+  de: 'https://trener.justdev.pl/en',
+  fr: 'https://trener.justdev.pl/en',
+} as const;
+
 // Shown in the footer as "content updated". Bump when you change the site's content.
 export const contentUpdated = '2026-12-24';
