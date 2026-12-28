@@ -1,6 +1,6 @@
 ---
 title: 'JustDev en 2026 : ce que nous faisons et où nous allons'
-description: 'Nous avons lancé un nouveau site multilingue. Un bref aperçu de ce que nous faisons, pour qui nous travaillons et de ce qui nous attend.'
+description: 'Nous avons lancé un nouveau site multilingue. Un bref aperçu de ce que nous faisons, de ceux pour qui nous travaillons et de ce qui nous attend.'
 date: 2026-09-29
 translationKey: company-profile-2026
 ---
