@@ -1,0 +1,4 @@
+Contact: mailto:kontakt@justdev.pl
+Expires: 2027-11-28T00:00:00Z
+Preferred-Languages: pl, en
+Canonical: https://justdev.pl/.well-known/security.txt
