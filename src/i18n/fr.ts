@@ -162,11 +162,13 @@ export const fr: Dict = {
     tag: 'application web · sport et fitness',
     name: 'Trener JustDev',
     body: 'Trener JustDev est une application web destinée aux sportifs d’endurance (natation, vélo, course à pied). Elle rassemble en un seul endroit l’historique d’entraînement issu des sources connectées. Les données sont stockées sur le serveur de l’entreprise, en Pologne.',
+    link: 'Découvrir Trener JustDev (en\u00a0anglais)',
     featuresLabel: 'Fonctionnalités',
     features: [
-      'liste des activités issues des sources connectées',
+      'liste des activités provenant d’Intervals.icu',
       'détail de chaque activité avec graphiques de fréquence cardiaque et d’allure',
       'statistiques hebdomadaires et mensuelles, ventilées par discipline',
+      'carte des parcours',
       'détection des enregistrements en double d’une même séance',
     ],
     beta: {

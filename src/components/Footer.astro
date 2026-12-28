@@ -1,7 +1,7 @@
 ---
 import Logo from './Logo.astro';
-import { company, contentUpdated } from '../site';
-import { t, localeRoot, formatDate, type Locale } from '../i18n';
+import { company, contentUpdated, productUrls } from '../site';
+import { t, localeRoot, formatDate, productHreflang, type Locale } from '../i18n';
 
 interface Props {
   locale: Locale;
@@ -42,7 +42,8 @@ const root = localeRoot(locale);
         <dd>
           <a href={`mailto:${company.email}`}>{company.email}</a><br />
           <a href={`tel:${company.phoneHref}`}>{company.phoneDisplay}</a><br />
-          <a href={company.linkedin} rel="me">LinkedIn</a> · <a href={company.github} rel="me">GitHub</a> · <a href={company.kjug}>KJUG</a>
+          <a href={company.linkedin} rel="me">LinkedIn</a> · <a href={company.github} rel="me">GitHub</a> · <a href={company.kjug}>KJUG</a><br />
+          <a href={productUrls[locale]} hreflang={productHreflang(locale)}>{d.products.name}</a>
         </dd>
       </div>
     </dl>

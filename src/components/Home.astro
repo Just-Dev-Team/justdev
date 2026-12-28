@@ -1,8 +1,8 @@
 ---
 import SectionHead from './SectionHead.astro';
 import HeroDiagram from './HeroDiagram.astro';
-import { company } from '../site';
-import { t, localeRoot, formatDate, isoDate, type Locale } from '../i18n';
+import { company, productUrls } from '../site';
+import { t, localeRoot, formatDate, isoDate, productHreflang, type Locale } from '../i18n';
 import { getPosts, postPath } from '../lib/blog';
 
 interface Props {
@@ -135,7 +135,8 @@ const mailto = `mailto:${company.email}`;
       <div class="product-main">
         <p class="card-tag mono">{d.products.tag}</p>
         <h3>{d.products.name}</h3>
-        <p>{d.products.body}</p>
+        <p class="product-body">{d.products.body}</p>
+        <a class="btn product-link" href={productUrls[locale]} hreflang={productHreflang(locale)}>{d.products.link}</a>
       </div>
       <div class="product-features">
         <p class="product-label mono">{d.products.featuresLabel}</p>
@@ -597,6 +598,15 @@ const mailto = `mailto:${company.email}`;
     display: grid;
     gap: 0.9rem;
     align-content: start;
+  }
+
+  .product-body {
+    color: var(--text-muted);
+  }
+
+  .product-link {
+    justify-self: start;
+    margin-top: 0.5rem;
   }
 
   .product-label {

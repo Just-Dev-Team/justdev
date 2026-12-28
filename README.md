@@ -6,6 +6,8 @@ Company website of JustDev Artur Węgrzyn — static site built with [Astro](htt
 npm install
 npm run dev      # http://localhost:4321
 npm run build    # astro check + static build to dist/
+npm run check:seo             # SEO checks on dist/
+npm run check:seo -- --live   # the same checks on https://justdev.pl
 ```
 
 - Content: `src/i18n/{pl,en,de,fr}.ts` (homepage copy), `src/site.ts` (company data), `src/content/blog/{pl,en,de,fr}/*.md` (posts, paired by `translationKey`).

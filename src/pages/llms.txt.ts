@@ -1,7 +1,7 @@
 // /llms.txt — plain-Markdown summary of the site for AI assistants and answer engines
 // (https://llmstxt.org). Generated from the same data as the pages, so it stays in sync.
 import type { APIRoute } from 'astro';
-import { company } from '../site';
+import { company, productUrls } from '../site';
 import { t, locales, localeNames, localeRoot } from '../i18n';
 import { getPosts, postLocale, postPath } from '../lib/blog';
 
@@ -45,6 +45,8 @@ export const GET: APIRoute = async ({ site }) => {
     `- ${en.products.featuresLabel}: ${en.products.features.join('; ')}.`,
     `- **${en.products.beta.title}** (${en.products.beta.tag}): ${en.products.beta.body}`,
     `- ${en.products.model}`,
+    `- [${en.products.name} (Polish)](${productUrls.pl})`,
+    `- [${en.products.name} (English)](${productUrls.en})`,
     '',
     '## FAQ',
     '',

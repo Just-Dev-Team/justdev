@@ -161,11 +161,13 @@ export const en: Dict = {
     tag: 'web application · sport & fitness',
     name: 'Trener JustDev',
     body: 'Trener JustDev is a web application for endurance athletes (swimming, cycling, running). It brings an athlete’s training history from their connected sources together in one place. The data is stored on the company’s server in Poland.',
+    link: 'See Trener JustDev',
     featuresLabel: 'Features',
     features: [
-      'a list of activities from the connected sources',
+      'a list of activities from Intervals.icu',
       'activity details with heart rate and pace charts',
       'weekly and monthly statistics, broken down by discipline',
+      'route map',
       'detection of duplicate recordings of the same workout',
     ],
     beta: {

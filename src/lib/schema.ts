@@ -1,6 +1,6 @@
 // schema.org structured data. Entities use stable @id URLs so pages reference
 // the same Organization / Person / WebSite nodes instead of redefining them.
-import { company } from '../site';
+import { company, productUrls } from '../site';
 import { t, localeRoot, locales, type Locale } from '../i18n';
 import type { Post } from './blog';
 import { postPath } from './blog';
@@ -12,7 +12,7 @@ export const ids = {
   org: `${SITE}/#organization`,
   person: `${SITE}/#artur-wegrzyn`,
   website: `${SITE}/#website`,
-  product: `${SITE}/#justdev-activities`,
+  product: 'https://trener.justdev.pl/#app',
 };
 
 const inLanguage = (locale: Locale) => t(locale).dateLocale;
@@ -86,16 +86,18 @@ function organization(locale: Locale) {
   };
 }
 
-// The company's own product. Deliberately no `url`: the site describes it without linking to it.
+// The company's own product. Its landing page describes the same node under the same @id.
 function product(locale: Locale) {
   const p = t(locale).products;
   return {
     '@type': 'WebApplication',
     '@id': ids.product,
     name: p.name,
+    url: productUrls[locale],
     description: p.body,
     applicationCategory: 'SportsApplication',
     operatingSystem: 'Web',
+    inLanguage: ['pl', 'en'],
     isAccessibleForFree: true,
     featureList: p.features,
     creator: { '@id': ids.org },

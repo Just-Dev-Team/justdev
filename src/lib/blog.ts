@@ -17,6 +17,11 @@ export function postPath(post: Post): string {
   return `${localeRoot(postLocale(post))}blog/${postSlug(post)}/`;
 }
 
+/** Date of the last change: `updated` if set, the publication date otherwise. */
+export function postModified(post: Post): Date {
+  return post.data.updated ?? post.data.date;
+}
+
 export async function getPosts(locale?: Locale): Promise<Post[]> {
   const posts = await getCollection('blog', (p) => !locale || postLocale(p) === locale);
   return posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
