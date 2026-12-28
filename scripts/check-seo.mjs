@@ -5,6 +5,7 @@
 // Exits with 1 when any check fails; warnings do not change the exit code.
 import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
+import { setTimeout } from 'node:timers/promises';
 
 const SITE = 'https://justdev.pl';
 const HOST = new URL(SITE).hostname;
@@ -30,6 +31,7 @@ const POST_TYPES = ['BlogPosting', 'Person', 'Organization', 'BreadcrumbList'];
 
 const MISSING_PATH = '/check-seo-no-such-page/';
 const MAX_URLS = 2000;
+const RETRY_DELAY_MS = 3000;
 
 const errors = [];
 const warnings = [];
@@ -58,7 +60,8 @@ async function distSource(dir) {
     list: () =>
       [...files]
         .filter((f) => f.endsWith('.html') && f !== '404.html')
-        .map((f) => `/${f.replace(/(^|\/)index\.html$/, '$1')}`),
+        // Percent-encoded like the addresses in canonical links and the sitemap.
+        .map((f) => encodeURI(`/${f.replace(/(^|\/)index\.html$/, '$1')}`)),
     // Mirrors GitHub Pages: /dir redirects to /dir/, /page also serves page.html.
     async get(url) {
       const file = decodeURIComponent(url.split('?')[0]).slice(1);
@@ -74,8 +77,10 @@ async function distSource(dir) {
   };
 }
 
+/** Network errors, 429 and 5xx are retried after a pause, so a short outage does not fail the check. */
 async function request(url, redirect = 'manual') {
   for (let attempt = 1; ; attempt++) {
+    if (attempt > 1) await setTimeout((attempt - 1) * RETRY_DELAY_MS);
     try {
       const res = await fetch(url, {
         redirect,
@@ -83,7 +88,7 @@ async function request(url, redirect = 'manual') {
         signal: AbortSignal.timeout(20_000),
       });
       const body = await res.text();
-      if (res.status >= 500 && attempt < 3) continue;
+      if ((res.status === 429 || res.status >= 500) && attempt < 3) continue;
       return {
         status: res.status,
         location: res.headers.get('location') ?? undefined,
@@ -99,6 +104,7 @@ async function request(url, redirect = 'manual') {
 
 const liveSource = () => ({
   name: SITE,
+  behindCloudflare: true,
   list: () => [],
   get: (url) => request(SITE + url),
 });
@@ -140,6 +146,7 @@ function parseHtml(html) {
 
 /** Minimal well-formedness check; returns the root element or throws. */
 function parseXml(xml) {
+  if (/[\x00-\x08\x0b\x0c\x0e-\x1f]/.test(xml)) throw new Error('control character not allowed in XML');
   const root = { name: '', children: [], text: '' };
   const stack = [root];
   const badRef = (s) => s.match(/&(?!(?:amp|lt|gt|quot|apos|#\d+|#x[\da-f]+);)[^\s<]{0,12}/i)?.[0];
@@ -193,7 +200,7 @@ const childText = (node, name) => kids(node, name)[0]?.text.trim() ?? '';
 const langOf = (url) => PAGE_LANG[url] ?? url.match(/^\/(en|de|fr)\//)?.[1] ?? 'pl';
 const isWebUrl = (s) => typeof s === 'string' && /^https?:\/\//i.test(s);
 
-/** Path of a link on this site, null for links that are external or not checkable. */
+/** Path of a link on this site, null for links that are external or not valid. */
 function internalPath(href, base) {
   let url;
   try {
@@ -202,8 +209,6 @@ function internalPath(href, base) {
     return null;
   }
   if (!/^https?:$/.test(url.protocol) || ![HOST, `www.${HOST}`].includes(url.hostname)) return null;
-  // Cloudflare rewrites e-mail addresses to /cdn-cgi/ links that crawlers cannot open.
-  if (url.pathname.startsWith('/cdn-cgi/')) return null;
   return { path: url.pathname + url.search, canonicalOrigin: url.origin === SITE };
 }
 
@@ -388,6 +393,9 @@ function readSitemap(res) {
   return entries;
 }
 
+// RFC 822, e.g. "Tue, 29 Sep 2026 00:00:00 GMT".
+const RSS_DATE = /^(?:[A-Z][a-z]{2}, )?\d{1,2} [A-Z][a-z]{2} \d{4} \d{2}:\d{2}(?::\d{2})? (?:GMT|UT|[+-]\d{4})$/;
+
 function checkFeed(lang, res, pages) {
   const where = `${HOMES[lang]}rss.xml`;
   if (res.status !== 200) return fail(where, `status ${res.status}, expected 200`);
@@ -410,7 +418,10 @@ function checkFeed(lang, res, pages) {
     if (!page) fail(where, `item link ${link} is not a page of this site`);
     else if (page.lang !== lang) fail(where, `item link ${link} is not in "${lang}"`);
     if (!childText(item, 'title')) fail(where, `item ${link} has no title`);
-    if (Number.isNaN(Date.parse(childText(item, 'pubDate')))) fail(where, `item ${link} has an invalid pubDate`);
+    const pubDate = childText(item, 'pubDate');
+    if (!RSS_DATE.test(pubDate) || Number.isNaN(Date.parse(pubDate))) {
+      fail(where, `item ${link} has an invalid pubDate "${pubDate}"`);
+    }
   }
 }
 
@@ -495,8 +506,11 @@ async function run(source) {
   };
   const follow = (hrefs, from) => {
     for (const href of new Set(hrefs)) {
+      if (!URL.canParse(href, SITE + from)) fail(from, `link to "${href}" is not a valid address`);
       const link = internalPath(href, SITE + from);
       if (!link) continue;
+      // Cloudflare rewrites e-mail addresses to /cdn-cgi/ links that crawlers cannot open.
+      if (source.behindCloudflare && link.path.startsWith('/cdn-cgi/')) continue;
       if (!link.canonicalOrigin) fail(from, `link to ${href} redirects, use ${SITE}`);
       enqueue(link.path, from);
     }
@@ -557,8 +571,9 @@ async function run(source) {
       reported.add(url);
     }
   }
+  const ownChecks = new Set(['/robots.txt', ...Object.values(HOMES).map((root) => `${root}rss.xml`)]);
   for (const url of broken) {
-    const own = sitemap.has(url) || /\/(rss\.xml|robots\.txt)$/.test(url); // reported by their own checks
+    const own = sitemap.has(url) || ownChecks.has(url); // reported by their own checks
     if (!reported.has(url) && !own) {
       const from = linkedFrom.get(url);
       fail(from === 'start' ? url : from, `address ${describe(url)}`);
