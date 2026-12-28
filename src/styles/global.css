@@ -213,7 +213,7 @@ a:hover {
   max-width: 40rem;
 }
 
-/* Long-form text (blog, policy) */
+/* Long-form text (blog) */
 .prose {
   max-width: 42rem;
   font-size: 1.125rem;
