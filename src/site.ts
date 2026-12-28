@@ -31,4 +31,4 @@ export const productUrls = {
 } as const;
 
 // Shown in the footer as "content updated". Bump when you change the site's content.
-export const contentUpdated = '2026-12-24';
+export const contentUpdated = '2026-12-28';

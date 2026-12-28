@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { getPosts, postAlternates, postPath } from '../lib/blog';
+import { getPosts, postAlternates, postModified, postPath } from '../lib/blog';
 import { isoDate, localeAlternates, presentLocales, xDefault, type Locale } from '../i18n';
 import { contentUpdated } from '../site';
 
@@ -19,12 +19,15 @@ export const GET: APIRoute = async ({ site }) => {
   group(localeAlternates(), contentUpdated);
 
   const posts = await getPosts();
-  const newest = posts[0] ? isoDate(posts[0].data.date) : contentUpdated;
+  const newest = posts.map((p) => isoDate(postModified(p))).sort().at(-1) ?? contentUpdated;
   group(localeAlternates('blog/'), newest);
 
   for (const post of posts) {
-    pages.push({ loc: postPath(post), lastmod: isoDate(post.data.date), alternates: await postAlternates(post) });
+    pages.push({ loc: postPath(post), lastmod: isoDate(postModified(post)), alternates: await postAlternates(post) });
   }
+
+  // Standalone page without translations; keep the date in step with "Last updated" in its text.
+  pages.push({ loc: '/privacy-policy-garmin-connect-iq-apps.html', lastmod: '2026-09-29', alternates: {} });
 
   const body = pages
     .map((p) => {
